@@ -238,6 +238,8 @@ def verify(proof_bytes, segwit_active):
         pos += 80
         tx = parse_tx(data, pos)
         pos = tx["end"]
+        if pos >= len(data):
+            raise ProofError("TRUNCATED")
         depth = data[pos]
         pos += 1
         if depth > 32:
@@ -268,6 +270,8 @@ def verify(proof_bytes, segwit_active):
             txid_tree, pos = parse_tree(data, pos)
             tx = parse_tx(data, pos)
             pos = tx["end"]
+            if pos >= len(data):
+                raise ProofError("TRUNCATED")
             prove_coinbase = data[pos]
             pos += 1
             if prove_coinbase not in (0x00, 0x01):

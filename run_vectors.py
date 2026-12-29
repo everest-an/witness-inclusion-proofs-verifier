@@ -3,7 +3,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from verifier_everest import ProofError, verify  # noqa: E402
+from verify import ProofError, verify  # noqa: E402
 
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "test_vectors")
 
